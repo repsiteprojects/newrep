@@ -8,6 +8,11 @@
 #ov{position:fixed;inset:0;background:#000d;z-index:998;display:none}#ov.on{display:block}
 #qr canvas,#qr2 canvas{image-rendering:pixelated}.qh{font-size:14px;opacity:.8;margin:6px 0}
 @media(prefers-reduced-motion:reduce){#pre i{animation:none;height:60%}}
+/* hero: размер заголовка и читаемость (не зависит от кэша style.css) */
+.hero h1{font-size:clamp(20px,3.6vw,56px)!important;max-width:100%!important;overflow-wrap:anywhere;hyphens:auto;color:#fff;text-shadow:0 2px 14px #000c}
+.hero p,.hero .hint{color:#fff;text-shadow:0 1px 8px #000d}.hero .hint{color:#6fe3c1}
+.hero:before{background:linear-gradient(90deg,#071a2bf2 0%,#071a2bb8 55%,#071a2b70 100%),linear-gradient(0deg,#071a2bf0 0%,#071a2b00 45%)!important}
+#bur+b{display:none!important}
 </style>
 
 <body><div id="pre"><div><i></i></div><span>Загружаем занятие…</span></div><div id="ov"></div><div id="bur"><i></i></div><b>титрование страницы</b>
