@@ -17,6 +17,7 @@
 .hero video{filter:blur(5px) brightness(.65);transform:scale(1.08)}
 /* первый блок: без затемнения и размытия */
 header.hero:first-of-type:before{background:none!important}
+th{text-align:left;color:var(--mint);font-size:14px;border-bottom:2px solid #8886}.lt th{color:var(--wine)}
 </style>
 
 <body><div id="pre"><div><i></i></div><span>Загружаем занятие…</span></div><div id="ov"></div><div id="bur"><i></i></div><b>титрование страницы</b>
@@ -27,7 +28,7 @@ header.hero:first-of-type:before{background:none!important}
 
 <!-- Блок 2: видео-фон. Положите файл assets/bg.mp4 -->
 <header class="hero"><video autoplay muted loop playsinline src="assets/bg.mp4"></video>
- <p>Тема занятия</p><h1>Комплексонометрический метод определения общей жёсткости воды</h1><p>Исполнитель: <b id="author">Жапарова</b></p></header>
+ <p>Тема занятия</p><h1>Комплексонометрический метод определения общей жёсткости воды</h1></header>
 
 <section class="sec lt"><h2>Чему мы научимся</h2><div class="goals">
  <div><h3>Главная цель</h3>Сформировать практические и расчётные навыки комплексонометрического определения общей жёсткости воды.</div>
@@ -46,7 +47,7 @@ header.hero:first-of-type:before{background:none!important}
 
 <section class="sec"><h2>Практикум: проверяем ИИ</h2><p>Группа вводит промпт в ИИ-чат, а затем проверяет ответ по чек-листу.</p>
  <div class="prompt" id="pr">Ты — химик-аналитик водной лаборатории. Составь краткую методику и выполни расчёт общей жёсткости воды комплексонометрическим титрованием раствором Трилона Б (c_экв = 0,05 моль-экв/дм³) с индикатором эриохромом чёрным Т для пробы воды объёмом 100 мл, если на титрование ушло 8,4 мл Трилона Б. Укажи 3 правила безопасности и точности.</div>
- <button class="btn" data-copy="pr">Копировать промпт</button><button class="btn" id="tm">Таймер 5:00</button>
+ <button class="btn" data-copy="pr">Копировать промпт</button><button id="tm" hidden></button>
  <h3 style="margin-top:2em">Что проверить в ответе ИИ</h3><ul class="chk"><li>Соотношение реагентов 1:1</li><li>Буфер с pH 9,5–10</li><li>Цвет меняется с красного на синий</li><li>Формула и единицы верны</li><li>Арифметика пересчитана вручную</li><li>Правила безопасности настоящие, а не выдуманные</li></ul></section>
 
 <section class="sec lt"><h2>Сравниваем с правильным ответом</h2><div class="cols">
@@ -56,7 +57,7 @@ header.hero:first-of-type:before{background:none!important}
  <p style="margin-top:2em">Что ИИ пропустил или исказил?</p></section>
 
 <section class="sec"><h2>Экспресс-контроль</h2><div class="qr"><div><div id="qr"></div><button class="btn" id="ql">Открыть тест</button><p class="qh">Нажмите на QR-код, чтобы увеличить</p><p>Сканируйте QR-код и пройдите тест из 5 вопросов.</p></div>
- <div style="flex:1;min-width:300px"><h3>Прошли: <span id="qn">0</span>. Средний балл: <span id="qa">–</span></h3><table id="qt"></table></div></div></section>
+ <div style="flex:1;min-width:300px"><h3>Прошли: <span id="qn2">0</span>. Средний балл: <span id="qa2">–</span></h3><table id="qt2"></table></div></div></section>
 
 <section class="sec lt"><h2>Рефлексия</h2><div class="qr"><div><div id="qr2"></div><button class="btn" id="rl">Открыть рефлексию</button><p class="qh">Нажмите на QR-код, чтобы увеличить</p><p>Сканируйте QR-код и ответьте на 4 вопроса.</p></div>
  <div style="flex:1;min-width:300px"><h3>Ответов: <span id="rn">0</span>. Уверенность в расчёте: <span id="ra">–</span> из 5</h3><div id="rm" style="font-size:32px"></div><div id="rc"></div></div></div></section>
@@ -74,7 +75,14 @@ return(await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"
 <script src="js/main.js"></script>
 <script>
 /* автообновление результатов без перезагрузки */
-setInterval(()=>{if(!document.hidden)refresh()},4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+async function refreshAll(){try{const d=await API.all(),q=d.filter(x=>x.type==="quiz"),r=d.filter(x=>x.type==="reflection");
+const pts=x=>Math.round(x.score*50/(x.max||5));
+qn2.textContent=q.length;qa2.textContent=q.length?Math.round(q.reduce((s,x)=>s+pts(x),0)/q.length)+" из 50":"–";
+qt2.innerHTML="<tr><th>№</th><th>Студент</th><th>Баллы (макс. 50)</th><th>Верных ответов</th></tr>"+q.sort((a,b)=>b.score-a.score||a.ts-b.ts).slice(0,10).map((x,i)=>`<tr><td>${i+1}</td><td>${esc(x.name)}</td><td><b>${pts(x)}</b> из 50</td><td>${x.score} из ${x.max||5}</td></tr>`).join("");
+rn.textContent=r.length;ra.textContent=r.length?(r.reduce((s,x)=>s+x.conf,0)/r.length).toFixed(1):"–";
+const m={};r.forEach(x=>m[x.mood]=(m[x.mood]||0)+1);rm.innerHTML=Object.entries(m).map(([k,v])=>`${k} ${v}`).join(" &nbsp; ");
+rc.innerHTML=r.slice(-6).reverse().map(x=>`<p>💬 ${esc(x.learned||"")} ${x.hard?"· ❓ "+esc(x.hard):""}</p>`).join("")}catch(e){console.warn(e)}}
+refreshAll();setInterval(()=>{if(!document.hidden)refreshAll()},4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshAll()});
 /* кнопки вместо ссылок под QR */
 const base2=location.href.replace(/[#?].*$/,"").replace(/[^/]*$/,"");
 [["ql","quiz.html","Открыть тест"],["rl","reflection.html","Открыть рефлексию"]].forEach(([id,p,t])=>{const b=document.getElementById(id);b.textContent=t;b.onclick=()=>window.open(base2+p,"_blank")});
