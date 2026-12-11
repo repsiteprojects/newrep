@@ -1,6 +1,16 @@
 <!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Комплексонометрическое определение жёсткости воды</title><link rel="stylesheet" href="css/style.css">
-<body><div id="bur"><i></i></div><b>титрование страницы</b>
+<title>Комплексонометрическое определение жёсткости воды</title><link rel="stylesheet" href="css/style.css"><style>
+#pre{position:fixed;inset:0;z-index:9999;background:#071a2b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .5s,visibility .5s}
+#pre.off{opacity:0;visibility:hidden}#pre div{width:28px;height:120px;border:2px solid #fff8;border-radius:6px 6px 15px 15px;position:relative;overflow:hidden}
+#pre i{position:absolute;left:0;right:0;bottom:0;background:#8c1d40;animation:fill 1.8s ease-in-out infinite}
+@keyframes fill{0%{height:0;background:#8c1d40}100%{height:100%;background:#2a6fdb}}#pre span{font:600 15px Onest,sans-serif;color:#eaf0f3}
+#qr,#qr2{cursor:zoom-in;transition:box-shadow .2s}#qr.qz,#qr2.qz{position:fixed;left:50%;top:50%;z-index:999;cursor:zoom-out;margin:0}
+#ov{position:fixed;inset:0;background:#000d;z-index:998;display:none}#ov.on{display:block}
+#qr canvas,#qr2 canvas{image-rendering:pixelated}.qh{font-size:14px;opacity:.8;margin:6px 0}
+@media(prefers-reduced-motion:reduce){#pre i{animation:none;height:60%}}
+</style>
+
+<body><div id="pre"><div><i></i></div><span>Загружаем занятие…</span></div><div id="ov"></div><div id="bur"><i></i></div><b>титрование страницы</b>
 
 <!-- Блок 1: картинка на весь экран. Положите файл assets/slide1.jpg -->
 <header class="hero" style="background-image:url(assets/slide1.png)"><h1>Почему образуется накипь?</h1>
@@ -36,10 +46,10 @@
  <div><h3>3 правила безопасности</h3>Пипетку заполнять только грушей. Бюретку закреплять через мягкую прокладку, воронку вынимать, мениск смотреть на уровне глаз. Посуду со сколами не использовать, осколки убирать щёткой и совком.</div></div>
  <p style="margin-top:2em">Что ИИ пропустил или исказил?</p></section>
 
-<section class="sec"><h2>Экспресс-контроль</h2><div class="qr"><div><div id="qr"></div><a id="ql"></a><p>Сканируйте QR-код и пройдите тест из 5 вопросов.</p></div>
+<section class="sec"><h2>Экспресс-контроль</h2><div class="qr"><div><div id="qr"></div><button class="btn" id="ql">Открыть тест</button><p class="qh">Нажмите на QR-код, чтобы увеличить</p><p>Сканируйте QR-код и пройдите тест из 5 вопросов.</p></div>
  <div style="flex:1;min-width:300px"><h3>Прошли: <span id="qn">0</span>. Средний балл: <span id="qa">–</span></h3><table id="qt"></table></div></div></section>
 
-<section class="sec lt"><h2>Рефлексия</h2><div class="qr"><div><div id="qr2"></div><a id="rl"></a><p>Сканируйте QR-код и ответьте на 4 вопроса.</p></div>
+<section class="sec lt"><h2>Рефлексия</h2><div class="qr"><div><div id="qr2"></div><button class="btn" id="rl">Открыть рефлексию</button><p class="qh">Нажмите на QR-код, чтобы увеличить</p><p>Сканируйте QR-код и ответьте на 4 вопроса.</p></div>
  <div style="flex:1;min-width:300px"><h3>Ответов: <span id="rn">0</span>. Уверенность в расчёте: <span id="ra">–</span> из 5</h3><div id="rm" style="font-size:32px"></div><div id="rc"></div></div></div></section>
 
 <section class="sec"><h2>Домашнее задание</h2><div class="prompt" id="hw">1) Решить задачу: 100 см³ воды, 6,2 см³ 0,05 моль-экв/дм³ Трилона Б; ответ: 3,1 ммоль-экв/дм³.
@@ -48,4 +58,30 @@
  <button class="btn" data-copy="hw">Копировать задание</button></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="js/app.js"></script><script src="js/main.js"></script></body></html>
+<script src="js/app.js"></script>
+<script>/* всегда свежие данные: без кэша браузера */
+API.all=async()=>{if(!CFG.SCRIPT_URL)return JSON.parse(localStorage.r||"[]");const u=CFG.SCRIPT_URL;
+return(await fetch(u+(u.includes("?")?"&":"?")+"t="+Date.now(),{cache:"no-store"})).json()};</script>
+<script src="js/main.js"></script>
+<script>
+/* автообновление результатов без перезагрузки */
+setInterval(()=>{if(!document.hidden)refresh()},4000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+/* кнопки вместо ссылок под QR */
+const base2=location.href.replace(/[#?].*$/,"").replace(/[^/]*$/,"");
+[["ql","quiz.html","Открыть тест"],["rl","reflection.html","Открыть рефлексию"]].forEach(([id,p,t])=>{const b=document.getElementById(id);b.textContent=t;b.onclick=()=>window.open(base2+p,"_blank")});
+/* QR: клик — увеличить, повторный клик — вернуть */
+const ov=document.getElementById("ov");let openQ=null,ph=null;
+function closeQ(){if(!openQ)return;openQ.classList.remove("qz");openQ.style.transform="";ph&&ph.remove();ov.classList.remove("on");openQ=ph=null}
+["qr","qr2"].forEach(id=>{const e=document.getElementById(id);e.title="Нажмите, чтобы увеличить";e.onclick=()=>{
+ if(openQ===e)return closeQ();const r=e.getBoundingClientRect();
+ ph=document.createElement("div");ph.style.cssText=`width:${r.width}px;height:${r.height}px;display:inline-block`;e.before(ph);
+ const s=Math.min(innerWidth,innerHeight)*.85/r.width;e.classList.add("qz");e.style.transform=`translate(-50%,-50%) scale(${s})`;ov.classList.add("on");openQ=e}});
+ov.onclick=closeQ;addEventListener("keydown",e=>{if(e.key==="Escape")closeQ()});
+/* прелоадер */
+const hide=()=>document.getElementById("pre").classList.add("off");
+Promise.all([new Promise(r=>document.readyState==="complete"?r():addEventListener("load",r)),document.fonts?document.fonts.ready:0]).then(()=>setTimeout(hide,300));setTimeout(hide,8000);
+/* блокировка открытия инструментов разработчика */
+document.addEventListener("contextmenu",e=>e.preventDefault());
+addEventListener("keydown",e=>{const k=e.key.toLowerCase(),c=e.ctrlKey||e.metaKey;
+ if(e.key==="F12"||(c&&e.shiftKey&&["i","j","c","k"].includes(k))||(c&&["u","s"].includes(k))||(e.metaKey&&e.altKey&&["i","j","c","u"].includes(k))){e.preventDefault();e.stopPropagation()}},true);
+</script></body></html>
