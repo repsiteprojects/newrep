@@ -1,5 +1,5 @@
 // ===== НАСТРОЙКИ =====
-const CFG={SCRIPT_URL:""}; // вставьте URL веб-приложения Apps Script (см. README)
+const CFG={SCRIPT_URL:"https://script.google.com/macros/s/AKfycbxtJm3MZX_Gn0czQS2eS2qxF3GXSXovpNsd_AAqhXrtPXwFtHQu5Gc1VrSyakXHSW3XxA/exec"}; // вставьте URL веб-приложения Apps Script (см. README)
 const QUIZ=[
 {q:"Какие ионы определяют общую жёсткость воды?",o:["Ca²⁺ и Mg²⁺","Na⁺ и K⁺","Fe²⁺ и Cu²⁺","Cl⁻ и SO₄²⁻"],a:0},
 {q:"Для чего нужен аммиачный буферный раствор?",o:["Поддерживает pH 9,5–10","Окрашивает раствор","Осаждает Ca²⁺","Повышает температуру"],a:0},
