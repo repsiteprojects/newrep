@@ -27,6 +27,10 @@ h3{font-size:1.2em}h2{font-size:clamp(30px,4.4vw,64px)}
 .big{font-size:clamp(48px,7vw,110px)}.chk li{padding:8px 0}
 .btn{font-size:1em;padding:14px 28px}.qh{font-size:.9em}th{font-size:.85em!important}td{padding:10px 12px}
 #pre span{font-size:20px}
+/* QR: кнопка под кодом; таблица не сжимается */
+.qr>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:22px}.qr>div:first-child .btn{margin:0}
+.qr>div:last-child{min-width:min(100%,720px)!important}
+#qt2 th,#qt2 td{white-space:nowrap;padding-right:28px}
 </style>
 
 <body><div id="pre"><div><i></i></div><span>Загружаем занятие…</span></div><div id="ov"></div><div id="bur"><i></i></div><b>титрование страницы</b>
@@ -65,10 +69,10 @@ h3{font-size:1.2em}h2{font-size:clamp(30px,4.4vw,64px)}
  <div><h3>3 правила безопасности</h3>Пипетку заполнять только грушей. Бюретку закреплять через мягкую прокладку, воронку вынимать, мениск смотреть на уровне глаз. Посуду со сколами не использовать, осколки убирать щёткой и совком.</div></div>
  <p style="margin-top:2em">Что ИИ пропустил или исказил?</p></section>
 
-<section class="sec"><h2>Экспресс-контроль</h2><div class="qr"><div><div id="qr"></div><button class="btn" id="ql">Открыть тест</button><p class="qh">Нажмите на QR-код, чтобы увеличить</p><p>Сканируйте QR-код и пройдите тест из 5 вопросов.</p></div>
+<section class="sec"><h2>Экспресс-контроль</h2><div class="qr"><div><div id="qr"></div><button class="btn" id="ql">Открыть тест</button></div>
  <div style="flex:1;min-width:300px"><h3>Прошли: <span id="qn2">0</span>. Средний балл: <span id="qa2">–</span></h3><table id="qt2"></table></div></div></section>
 
-<section class="sec lt"><h2>Рефлексия</h2><div class="qr"><div><div id="qr2"></div><button class="btn" id="rl">Открыть рефлексию</button><p class="qh">Нажмите на QR-код, чтобы увеличить</p><p>Сканируйте QR-код и ответьте на 4 вопроса.</p></div>
+<section class="sec lt"><h2>Рефлексия</h2><div class="qr"><div><div id="qr2"></div><button class="btn" id="rl">Открыть рефлексию</button></div>
  <div style="flex:1;min-width:300px"><h3>Ответов: <span id="rn">0</span>. Уверенность в расчёте: <span id="ra">–</span> из 5</h3><div id="rm" style="font-size:32px"></div><div id="rc"></div></div></div></section>
 
 <section class="sec"><h2>Домашнее задание</h2><div class="prompt" id="hw">1) Решить задачу: 100 см³ воды, 6,2 см³ 0,05 моль-экв/дм³ Трилона Б; ответ: 3,1 ммоль-экв/дм³.
